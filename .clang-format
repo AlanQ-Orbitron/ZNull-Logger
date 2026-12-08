@@ -1,0 +1,15 @@
+BasedOnStyle: LLVM
+
+BreakBeforeBraces: Attach
+
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+
+AlignAfterOpenBracket: BlockIndent
+BinPackParameters: true
+BinPackArguments: true
+
+AllowAllParametersOfDeclarationOnNextLine: false
+
+BreakConstructorInitializers: AfterColon
