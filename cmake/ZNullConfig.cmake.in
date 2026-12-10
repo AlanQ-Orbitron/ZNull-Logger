@@ -1,0 +1,11 @@
+@PACKAGE_INIT@
+
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+find_dependency(CLI11 CONFIG REQUIRED)
+
+include("${CMAKE_CURRENT_LIST_DIR}/ZNullTargets.cmake")
+
+check_required_components(ZNull)

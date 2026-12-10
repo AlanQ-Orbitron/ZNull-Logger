@@ -1,15 +1,46 @@
 BasedOnStyle: LLVM
 
+ColumnLimit: 100
 BreakBeforeBraces: Attach
 
 IndentWidth: 4
 TabWidth: 4
 UseTab: Never
 
-AlignAfterOpenBracket: BlockIndent
-BinPackParameters: true
-BinPackArguments: true
+BreakBeforeCloseBracketFunction: true
+
+BreakAfterReturnType: None
+BreakFunctionDeclarationParameters: true
+BreakFunctionDefinitionParameters: true
+
+AlignAfterOpenBracket: Align
+BinPackArguments: false
+BinPackParameters: OnePerLine
+Cpp11BracedListStyle: true
+AllowAllArgumentsOnNextLine: false
+
+BracedInitializerIndentWidth: 4
 
 AllowAllParametersOfDeclarationOnNextLine: false
 
 BreakConstructorInitializers: AfterColon
+AllowShortEnumsOnASingleLine: false
+
+AlignConsecutiveAssignments:
+  Enabled: true
+  AcrossEmptyLines: false
+  AcrossComments: false
+  AlignCompound: true
+
+AlignConsecutiveDeclarations:
+  Enabled: true
+
+AlignConsecutiveBitFields:
+  Enabled: true
+
+AlignOperands: Align
+
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortBlocksOnASingleLine: Always
+
+BreakBeforeCloseBracketBracedList: true
