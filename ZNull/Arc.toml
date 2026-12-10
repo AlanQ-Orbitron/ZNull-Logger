@@ -1,0 +1,7 @@
+[Arc]
+build_dir = 'build'
+cxx_standard = '23'
+mode = 'Debug'
+project_name = 'ZNull'
+target = 'all'
+test_enabled = 'ON'
