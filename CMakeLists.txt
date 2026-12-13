@@ -32,50 +32,6 @@ include(FetchContent)
 # --------------------------------------------------
 
 find_package(spdlog CONFIG REQUIRED)
-find_package(CLI11 CONFIG REQUIRED)
-find_package(Boost REQUIRED COMPONENTS process)
-
-# --------------------------------------------------
-# Tablet
-# --------------------------------------------------
-
-add_library(ZNull-Tablet STATIC src/Tablet/Tablet.cpp)
-
-set_target_properties(ZNull-Tablet PROPERTIES EXPORT_NAME Tablet)
-
-target_include_directories(
-    ZNull-Tablet
-    PUBLIC
-        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-        $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
-)
-
-# target_link_libraries(ZNull-Tablet PRIVATE <NONE>)
-
-# --------------------------------------------------
-# Arc
-# --------------------------------------------------
-
-add_library(ZNull-Arc STATIC src/Arc/Arc.cpp)
-
-set_target_properties(ZNull-Arc PROPERTIES EXPORT_NAME Arc)
-
-target_include_directories(
-    ZNull-Arc
-    PUBLIC
-        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-        $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
-)
-
-target_link_libraries(
-    ZNull-Arc
-    PRIVATE Boost::process
-    PUBLIC CLI11::CLI11 ZNull-Tablet
-)
-
-add_executable(ArcExecutable src/Arc/main.cpp)
-
-target_link_libraries(ArcExecutable PRIVATE ZNull-Arc)
 
 # --------------------------------------------------
 # Logger
@@ -102,14 +58,14 @@ add_library(ZNull INTERFACE)
 
 set_target_properties(ZNull PROPERTIES EXPORT_NAME ZNull)
 
-target_link_libraries(ZNull INTERFACE ZNull-Tablet ZNull-Arc ZNull-Logger)
+target_link_libraries(ZNull INTERFACE ZNull-Logger)
 
 # --------------------------------------------------
 # Installation
 # --------------------------------------------------
 
 install(
-    TARGETS ZNull ZNull-Tablet ZNull-Arc ZNull-Logger
+    TARGETS ZNull ZNull-Logger
     EXPORT ZNullTargets
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
